@@ -1,0 +1,5 @@
+<script src="/static/htmx-4.0.min.js"></script>
+<div hx-headers='javascript:alert(1)'>
+  <form><button hx-delete="/borrar">Eliminar</button></form>
+</div>
+<script>document.addEventListener("htmx:configRequest", () => {});</script>

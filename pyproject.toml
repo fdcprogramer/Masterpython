@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "masterpython"
+version = "1.0.0"
+description = "Masterpython — Servidor MCP local y CLI para ingeniería Python segura, verificación documental FTS5, compatibilidad CPython 3.12-3.15 y armonía cruzada E1..E5."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "FDC (fdcprogramer)" }]
+keywords = [
+    "mcp",
+    "python",
+    "seguridad",
+    "auditoria",
+    "fts5",
+    "cpython",
+    "django",
+    "fastapi",
+    "flask",
+    "fasthtml",
+    "flet",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "mcp>=2.4.1,<3.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "pydantic>=2.12.0,<3.0.0; python_version < '3.15'",
+    "pydantic>=2.14.0,<3.0.0; python_version >= '3.15'",
+]
+
+[project.urls]
+Homepage = "https://github.com/fdcprogramer/Masterpython"
+Repository = "https://github.com/fdcprogramer/Masterpython.git"
+Issues = "https://github.com/fdcprogramer/Masterpython/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+    "hatchling>=1.25.0",
+]
+
+[project.scripts]
+Masterpython = "fdc_pydev_mcp.cli:main"
+masterpython = "fdc_pydev_mcp.cli:main"
+fdc-pydev = "fdc_pydev_mcp.cli:main"
+fdc-pydev-mcp = "fdc_pydev_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fdc_pydev_mcp"]
+artifacts = ["src/fdc_pydev_mcp/data/**"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".venv/**", ".fdc-pydev/**", "dist/**", "build/**", ".pytest_cache/**", ".ruff_cache/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [".venv", ".fdc-pydev", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

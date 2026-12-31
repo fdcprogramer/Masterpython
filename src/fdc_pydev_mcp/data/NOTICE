@@ -1,0 +1,19 @@
+Third-Party Public Security Taxonomies
+
+The offline reference files under src/fdc_audit_mcp/data/ are public security
+taxonomies distributed under their respective upstream terms alongside
+fdc-audit's MIT license:
+
+MITRE CWE (cwe.json)
+  Copyright © The MITRE Corporation.
+  Terms: https://cwe.mitre.org/about/termsofuse.html
+  Source: https://cwe.mitre.org/data/csv/1000.csv
+
+OWASP Web Security Testing Guide (wstg.json)
+  Copyright © OWASP Foundation. Licensed under CC-BY-SA-4.0.
+  Source: https://owasp.org/www-project-web-security-testing-guide/
+
+MITRE ATT&CK Enterprise (attack.json)
+  Copyright © The MITRE Corporation. Reproduced and distributed with the
+  permission of The MITRE Corporation.
+  Source: https://github.com/mitre-attack/attack-stix-data
